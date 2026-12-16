@@ -1293,30 +1293,62 @@
         </header>
       );
     }
+// Умный загрузчик картинок: пробует разные расширения автоматически
+    function SmartImage({ baseNames, alt, className, fallbackLabel, minHeight = '240px' }) {
+      const [idx, setIdx] = useState(0);
+      const [failed, setFailed] = useState(false);
 
-    // =========================================
-    // КОМПОНЕНТ 3: СВОДКА БОЙЦА
-    // =========================================
+      const candidates = Array.isArray(baseNames) ? baseNames : [baseNames];
+      const currentSrc = candidates[idx];
+
+      const handleError = () => {
+        if (idx + 1 < candidates.length) {
+          setIdx(idx + 1);
+        } else {
+          setFailed(true);
+        }
+      };
+
+      if (failed) {
+        return (
+          <div className="img-placeholder" style={{ minHeight }}>
+            <span>{fallbackLabel}</span>
+            <small>Проверь имя файла в корне репозитория рядом с index.html</small>
+          </div>
+        );
+      }
+
+      return (
+        <img
+          src={currentSrc}
+          alt={alt}
+          className={className}
+          onError={handleError}
+        />
+      );
+    }
+
     function HeroCard() {
-      const [imgMissing, setImgMissing] = useState(false);
+      const portraitCandidates = [
+        ASSETS.portrait,
+        'operative.png',
+        'operative.jpg',
+        'operative.jpeg',
+        'FA5DCB17-A0E7-4A5B-A1DC-C55A207405DF.png',
+        'FA5DCB17-A0E7-4A5B-A1DC-C55A207405DF.jpg'
+      ];
 
       return (
         <section className="hero-card panel" id="sec-overview">
           <div className="hero-portrait-box">
             <div className="portrait-frame">
-              {!imgMissing ? (
-                <img
-                  src={ASSETS.portrait}
-                  alt="Маркус «Хаунд» Вэнс"
-                  className="operative-render"
-                  onError={() => setImgMissing(true)}
-                />
-              ) : (
-                <div className="img-placeholder">
-                  <span>ПОРТРЕТ НЕ НАЙДЕН</span>
-                  <small>Положи {ASSETS.portrait} рядом с index.html</small>
-                </div>
-              )}
+              <SmartImage
+                baseNames={portraitCandidates}
+                alt="Маркус «Хаунд» Вэнс"
+                className="operative-render"
+                fallbackLabel="ПОРТРЕТ НЕ НАЙДЕН"
+                minHeight="280px"
+              />
               <div className="portrait-scan" />
               <div className="portrait-tag">CLEARANCE: LEVEL-4 // GRIFFIN</div>
             </div>
@@ -1367,6 +1399,8 @@
             </div>
           </div>
         </section>
+      );
+    }
       );
     }
 
@@ -1495,18 +1529,20 @@
                 </div>
 
                 <div className="weapon-stage">
-                  {!weaponMissing ? (
-                    <img
-                      src={ASSETS.weapon}
-                      alt="Вооружение оперативника"
-                      className="weapon-img"
-                      onError={() => setWeaponMissing(true)}
-                    />
-                  ) : (
-                    <div className="img-placeholder" style={{ minHeight: '80px' }}>
-                      <span>ФОТО ВООРУЖЕНИЯ НЕ НАЙДЕНО ({ASSETS.weapon})</span>
-                    </div>
-                  )}
+                  <SmartImage
+                    baseNames={[
+                      ASSETS.weapon,
+                      'm4-m203.png.png',
+                      'm4-m203.png.jpg',
+                      'm4-m203.png',
+                      'weapon.png',
+                      'weapon.jpg'
+                    ]}
+                    alt="Вооружение оперативника"
+                    className="weapon-img"
+                    fallbackLabel="ФОТО ВООРУЖЕНИЯ НЕ НАЙДЕНО"
+                    minHeight="80px"
+                  />
 
                   {weaponSpots.map((ws) => (
                     <button
