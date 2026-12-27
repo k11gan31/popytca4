@@ -33,7 +33,7 @@ function skip(){$('#boot')?.remove()}
 setTimeout(skip,2100)
 const btn=(label,action,active=false)=>`<button class="${active?'active':''}" onclick="${action}">${label}</button>`,link=(href,label,cls='')=>`<a class="${cls}" href="#${href}">${label}</a>`,
 voice=i=>`<button class="voice" data-v="${i}" onclick="this.classList.contains('live')?clip.pause():play(${i})"><small>▶ &nbsp; ${i<11?'Грифон-5':i<16?'Диспетчер':i===16?'Мужчина':'Выжившая'} &nbsp; / &nbsp; 00:06</small>«${lines[i]}»</button>`,
-img=(id,alt='')=>`<img src="${id}.webp?v=3" alt="${alt}">`,
+img=(id,alt='')=>`<img src="${id}.webp?v=4" alt="${alt}">`,
 title=(sub,t)=>`<small>${sub}</small><h1>${t}</h1>`,
 list=(a,l)=>Array.from({length:l},(_,j)=>`<section><small>${s[a+4*j]}</small>${s[a+4*j+1]}</section>`).join(''),
 menu=(items,selected,href)=>`<aside>${items.map((t,i)=>link(href+'/'+i,`<em>${num(i+1)}</em> ${t}`,selected===i?'active':'')).join('')}</aside>`
