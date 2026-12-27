@@ -41,7 +41,7 @@ function journal(){main.innerHTML=wrap(`${label('Записи Фетта')}<h1>�
 
 function atlas(i){
  let [name,type,txt,ch,color]=worlds[i]
- main.innerHTML=wrap(`${label('Маршрут Фетта · схема')}<div class="columns"><div class="orbit"><canvas aria-label="Карта маршрута"></canvas><small>${[2,6,7].includes(i)?'Архивный кадр':'Потяни, чтобы повернуть'} · ${num(i+1)} / 08</small></div><article><small>${type}</small><h1>${name}</h1><p>${txt}</p>${go('bio/'+ch,'К главе '+num(ch+1)+' ↗')}<div class="tabs">${worlds.map((w,j)=>go('map/'+j,w[0],j===i?'cta':'cta ghost')).join('')}</div></article></div>`)
+ main.innerHTML=wrap(`${label('Маршрут Фетта · схема')}<div class="trail">${worlds.map(([n],j)=>go('map/'+j,'<b>'+num(j+1)+'</b>'+n,j===i?'on':'')).join('')}</div><div class="columns"><div class="orbit"><canvas aria-label="Карта маршрута"></canvas><small>${[2,6,7].includes(i)?'Архивный кадр':'Потяни, чтобы повернуть'} · ${num(i+1)} / 08</small></div><article><small>${type}</small><h1>${name}</h1><p>${txt}</p>${go('bio/'+ch,'К главе '+num(ch+1)+' ↗')}<div class="tabs">${worlds.map((w,j)=>go('map/'+j,w[0],j===i?'cta':'cta ghost')).join('')}</div></article></div>`)
  const cv=$('canvas'),c=cv.getContext('2d');cv.width=cv.height=760;cv.style.width=cv.style.height='min(100%, 510px)';cv.style.aspectRatio='1';cv.style.height='auto'
  let seed=i+9,r=()=> (seed=seed*16807%2147483647)/2147483647
  function bg(){c.clearRect(0,0,760,760);seed=i+9;for(let j=0;j<580;j++){c.fillStyle='rgba(220,239,255,'+r()+')';c.fillRect(r()*760,r()*760,r()*2.5,2)}
