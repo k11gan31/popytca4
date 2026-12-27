@@ -52,11 +52,11 @@ details{margin-top:18px}summary{cursor:pointer;color:#b6c7d1}
 }
 
 .spot:first-of-type:before{content:"";position:absolute;width:24px;height:1px;background:#ff8676;right:100%;top:50%}.viewer.expanded{min-height:0}.viewer.expanded [data-op=wide]{background:#984136}.armory .viewer.expanded{position:fixed;inset:0;height:100dvh}
-.goggle{width:100%;position:relative;padding:0;margin:0 0 20px;cursor:zoom-in;display:block}
-.profile .goggle img,.profile #goggle-detail img{margin:0;width:100%}
-.goggle span{position:absolute;bottom:10px;right:10px;padding:7px;background:#10171fe0}
-#goggle-detail{padding:0;max-width:96vw;max-height:96dvh;background:#090f14;border:1px solid #456}
-#goggle-detail::backdrop{background:#020609e8}
-.profile #goggle-detail img{max-height:86dvh;cursor:zoom-out}
-#goggle-detail button{width:100%}
-@media(max-width:760px){.pnv{display:flex;flex-direction:column}.pnv article{order:-1}.pnv .portrait{align-self:center}}
+.helmetZoom{width:100%;position:relative;padding:0;margin:0 0 20px;cursor:zoom-in;display:block}
+.profile .helmetZoom img,.profile #helmetZoom-detail img{margin:0;width:100%}
+.helmetZoom span{position:absolute;bottom:10px;right:10px;padding:7px;background:#10171fe0}
+#helmetZoom-detail{padding:0;max-width:96vw;max-height:96dvh;background:#090f14;border:1px solid #456}
+#helmetZoom-detail::backdrop{background:#020609e8}
+.profile #helmetZoom-detail img{max-height:86dvh;cursor:zoom-out}
+#helmetZoom-detail button{width:100%}
+@media(max-width:760px){.helmetView{display:flex;flex-direction:column}.helmetView article{order:-1}.helmetView .portrait{align-self:center}}
